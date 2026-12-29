@@ -9,6 +9,14 @@
       "Priority": 1
     },
     {
+      "DownstreamPathTemplate": "/api/Usuario/logout",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "auth-api", "Port": 8080 } ],
+      "UpstreamPathTemplate": "/auth/Usuario/logout",
+      "UpstreamHttpMethod": [ "POST" ],
+      "Priority": 1
+    },
+    {
       "DownstreamPathTemplate": "/api/{everything}",
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [ { "Host": "order-api", "Port": 8080 } ],

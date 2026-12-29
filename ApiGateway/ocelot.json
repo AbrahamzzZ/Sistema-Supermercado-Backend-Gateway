@@ -14,6 +14,19 @@
       "Priority": 1
     },
     {
+      "DownstreamPathTemplate": "/api/Usuario/logout",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7186
+        }
+      ],
+      "UpstreamPathTemplate": "/auth/Usuario/logout",
+      "UpstreamHttpMethod": [ "POST" ],
+      "Priority": 1
+    },
+    {
       "DownstreamPathTemplate": "/api/{everything}",
       "DownstreamScheme": "https",
       "DownstreamHostAndPorts": [
