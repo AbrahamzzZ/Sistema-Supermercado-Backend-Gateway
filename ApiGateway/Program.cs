@@ -50,12 +50,15 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-var origenes = builder.Configuration.GetSection("Cors:OrigenesPermitidos").Get<string[]>() ?? [];
+// La cookie de sesión exige orígenes explícitos y AllowCredentials
+var origenes = builder.Configuration.GetSection("Cors:OrigenesPermitidos").Get<string[]>() is { Length: > 0 } configurados ? configurados : ["http://localhost:4200"];
 builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
 {
-    if (origenes.Length > 0) policy.WithOrigins(origenes);
-    else policy.AllowAnyOrigin();
-    policy.AllowAnyHeader().AllowAnyMethod().WithExposedHeaders(CorrelationIdMiddleware.HeaderName);
+    policy.WithOrigins(origenes)
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials()
+        .WithExposedHeaders(CorrelationIdMiddleware.HeaderName);
 }));
 
 builder.Services.AddOcelot(builder.Configuration);
@@ -90,6 +93,9 @@ if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Docker"))
 app.UseHttpsRedirection();
 
 app.UseCors("Frontend");
+
+// Antes de autenticar: pasa el token de la cookie de sesión al header Authorization
+app.UseMiddleware<CookieSesionMiddleware>();
 
 app.UseAuthentication();
 
